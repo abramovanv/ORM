@@ -1,43 +1,45 @@
 package ru.netology.orm.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
-
+@Getter
+@Setter
 @Entity
+@Table(name = "person")
 public class Person {
 
-    public Person(String name, String surname, int age, String phone_number, String city_of_living) {
+    public Person() {
+    }
+
+    public Person(String name, String surname, Integer age, String phoneNumber, String city) {
         this.name = name;
         this.surname = surname;
         this.age = age;
-        this.phone_number = phone_number;
-        this.city_of_living = city_of_living;
-    }
-
-    public Person() {
-
+        this.phoneNumber = phoneNumber;
+        this.city = city;
     }
 
     @Id
-    @GeneratedValue
-    private long id;
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id", nullable = false)
+    private Long id;
 
-    @Column(nullable = false)
+
+    @Column(name = "name", nullable = false)
     private String name;
 
-    @Column(nullable = false)
+    @Column(name = "surname", nullable = false)
     private String surname;
 
-    @Column(nullable = false)
-    private int age;
+    @Column(name = "age", nullable = false)
+    private Integer age;
 
-    @Column
-    private String phone_number;
+    @Column(name = "phone_number")
+    private String phoneNumber;
 
-    @Column(nullable = false)
-    private String city_of_living;
+    @Column(name = "city_of_living", nullable = false)
+    private String city;
 
 }
